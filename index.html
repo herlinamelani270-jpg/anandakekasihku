@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>selamat pagi sayangku - Ananda alfi khairunnisa</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@300;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- CSS STYLING --- */
+      :root {
+        --primary-color: #403F6F ; /* Pink Tua */
+        --bg-color: #000080; /* Lavender Blush */
+        --text-color: #4a4a4a;
+        --card-bg: rgba(255, 255, 255, 0.85);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Quicksand", sans-serif;
+        background-color: var(--bg-color);
+        background-image: linear-gradient(to bottom, #5277F1, ##5277F1);
+        color: var(--text-color);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* Container Utama */
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Header / Judul */
+      header {
+        text-align: center;
+        padding: 60px 0;
+        animation: fadeInDown 2s ease;
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 3.5rem;
+        color: var(--primary-color);
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #888;
+      }
+
+      /* Kartu Pesan */
+      .message-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 40px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        opacity: 0; /* Hidden awal untuk animasi */
+        transform: translateY(30px);
+        transition: all 1s ease;
+      }
+
+      .message-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .message-text {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        white-space: pre-line; /* Agar enter terbaca */
+      }
+
+      .highlight {
+        font-family: "Dancing Script", cursive;
+        font-size: 1.8rem;
+        color: var(--primary-color);
+        display: block;
+        margin: 15px 0;
+      }
+
+      /* Galeri Foto & Video */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin: 40px 0;
+      }
+
+      .media-item {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .media-item:hover {
+        transform: scale(1.03);
+      }
+
+      .media-item img,
+      .media-item video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Tombol Musik */
+      .music-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s;
+      }
+
+      .music-btn:active {
+        transform: scale(0.9);
+      }
+
+      .music-hint {
+        position: fixed;
+        bottom: 35px;
+        right: 100px;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 0.8rem;
+        z-index: 99;
+        display: none; /* Muncul via JS */
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 40px 0;
+        font-size: 0.9rem;
+        color: #777;
+      }
+
+      /* Animasi Keyframes */
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Responsive Mobile */
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+        .message-card {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="music-hint" id="musicHint">Klik untuk musik 🎵</div>
+    <button class="music-btn" onclick="toggleMusic()">🎵</button>
+    <audio id="bgMusic" loop>
+      <source src="Perfect.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="container">
+      <header>
+        <div class="subtitle">Selamat pagi</div>
+        <h1>Ananda alfi khairunnisa</h1>
+        <p>Hanya pesan kecil untuk mu orang yang kucintai dan ku kasihi.</p>
+      </header>
+
+      <div class="message-card">
+        <p class="message-text">
+          Aku mencintaimu seperti perang,tak ada kata mundur,hanya menang atau mati dipelukanmu
+        </p>
+
+        <span class="highlight">Selama aku ada kamu tak pernah kehilangan orang yang mencintaimu, aku berjanji.</span>
+
+        <p class="message-text">
+          Aku mencintai mu seperti bumi yang selalu menerima langit dalam kondisi apapapun,
+          aku akan menjadi bumi yang selalu siap akan badai yang kau ciptakan.
+        </p>
+      </div>
+
+      <div class="gallery">
+        <div class="media-item"><img src="IMG-20260207-WA0028.jpg" alt=" Kita 1" /></div>
+        <div class="media-item"><img src="2.jpeg" alt=" Kita 2" /></div>
+        <div class="media-item"><img src="IMG-20260308-WA0060.jpg" alt=" Kita 4" /></div>
+        <div class="media-item"><img src="IMG-20260304-WA0025.jpg" alt=" Kita 5" /></div>
+        <div class="media-item"><img src="6.jpeg" alt=" Kita 6" /></div>
+        <div class="media-item"><img src="8.jpeg" alt=" Kita 8" /></div>
+        <div class="media-item"><img src="9.jpeg" alt=" Kita 9" /></div>
+        <div class="media-item"><img src="10.jpeg" alt=" Kita 10" /></div>
+        <div class="media-item"><img src="IMG-20260210-WA0026.jpg" alt=" Kita 11" /></div>
+        <div class="media-item"><img src="12.jpeg" alt=" Kita 12" /></div>
+        <div class="media-item"><img src="IMG-20260308-WA0069.jpg" alt=" Kita 13" /></div>
+        <div class="media-item"><img src="IMG-20260207-WA0032.jpg" alt=" Kita 14" /></div>
+      </div>
+
+      <div class="message-card">
+        <p class="message-text">
+          Terima kasih sudah hadir dalam hidupku, di saat aku tidak sedang mencari siapa-siapa, lalu
+          kamu datang… dan pelan-pelan mengisi ruang yang bahkan tidak aku sadari kosong.
+        </p>
+
+        <p class="message-text">
+          Kalau suatu hari dunia bertanya mengapa aku memilihmu, aku akan menjawab:
+        </p>
+        <span class="highlight"
+          >Karena di matamu aku merasa diterima, dan di dekatmu aku merasa cukup.</span
+        >
+      </div>
+
+      <div class="gallery">
+        <div class="media-item">
+          <video controls>
+            <source src="VID-20260215-WA0028.mp4" type="video/mp4" />
+            Browser kamu tidak support video.
+          </video>
+        </div>
+        <div class="media-item"><img src="IMG-20260207-WA0053.jpg" alt=" Kita " /></div>
+      </div>
+
+      <div class="message-card">
+        <p class="message-text">
+          Aku tidak tahu bagaimana masa depan akan menuliskan cerita kita, tapi selama aku masih
+          bisa menggenggam tanganmu hari ini, aku akan menjaganya dengan sepenuh hatiku.
+        </p>
+
+        <p class="message-text">
+          Bukan untuk mengubahmu, bukan untuk memilikimu secara egois, tapi untuk mencintaimu dengan
+          cara yang paling lembut.
+        </p>
+
+        <span class="highlight"
+          >Sayangku ananda jika cinta itu adalah doa,<br />maka kamu adalah doa terindah yang pernah jatuh di
+          hidupku. </span
+        >
+      </div>
+
+      <footer>
+        <p>
+          With Love, <br />
+          Aku yang mencintaimu
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // --- JAVASCRIPT LOGIC ---
+
+      // 1. Kontrol Musik
+      const music = document.getElementById("bgMusic");
+      const btn = document.querySelector(".music-btn");
+      const hint = document.getElementById("musicHint");
+      let isPlaying = false;
+
+      // Tampilkan petunjuk musik saat halaman dimuat
+      window.onload = function () {
+        setTimeout(() => {
+          hint.style.display = "block";
+          setTimeout(() => {
+            hint.style.display = "none";
+          }, 5000);
+        }, 1000);
+      };
+
+      function toggleMusic() {
+        if (isPlaying) {
+          music.pause();
+          btn.innerHTML = "🎵";
+        } else {
+          music.play();
+          btn.innerHTML = "⏸";
+        }
+        isPlaying = !isPlaying;
+      }
+
+      // 2. Animasi Scroll (Intersection Observer)
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll(".message-card").forEach((card) => {
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>
